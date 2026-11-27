@@ -2,7 +2,7 @@
 
 A browser-based password analyzer built with **HTML5, CSS3 and vanilla JavaScript** (no libraries).
 
-**Live demo:** https://YOUR-USERNAME.github.io/password-strength-lab/
+**Live demo:** https://priyanshamulani2096-bit.github.io/password-strength-lab/
 
 ## Features
 - Live entropy estimate as you type
