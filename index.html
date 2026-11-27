@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Password Strength Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Password Strength Lab</h1>
+      <p class="sub">Type a password to see how an attacker would approach it: entropy, pattern weaknesses and estimated cracking time. Everything runs in your browser.</p>
+    </div>
+    <button class="ghost" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+  </header>
+
+  <section class="panel" aria-labelledby="t1">
+    <label class="l" for="pw" id="t1">Password to test</label>
+    <div class="field">
+      <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="Try: Summer2024!">
+      <button class="ghost" id="toggle" type="button" aria-pressed="false">Show</button>
+    </div>
+    <p class="note">Nothing is stored or sent anywhere. Don’t test a password you use on a real account.</p>
+    <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="verdict" aria-live="polite">
+      <span id="verdictText">Waiting for input</span>
+      <span class="bits" id="bits">0 bits of entropy</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="t2">
+      <h2 id="t2">Estimated time to crack</h2>
+      <div class="scroll">
+      <table>
+        <tbody id="times"></tbody>
+      </table>
+      </div>
+      <p class="note">Average case: an attacker finds the password halfway through the search space.</p>
+    </section>
+    <section class="panel" aria-labelledby="t3">
+      <h2 id="t3">What the analyzer found</h2>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="t4">
+    <h2 id="t4">How to improve it</h2>
+    <ul class="tips" id="tips"><li>Start typing to get suggestions.</li></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="t5">
+    <h2 id="t5">Generate a strong password</h2>
+    <div class="row">
+      <label>Length <input type="range" id="len" min="8" max="40" value="18"> <output id="lenOut">18</output></label>
+      <label><input type="checkbox" id="oLow" checked> a–z</label>
+      <label><input type="checkbox" id="oUp" checked> A–Z</label>
+      <label><input type="checkbox" id="oNum" checked> 0–9</label>
+      <label><input type="checkbox" id="oSym" checked> Symbols</label>
+    </div>
+    <div class="row">
+      <button class="primary" id="gen" type="button">Generate</button>
+      <button class="ghost" id="copy" type="button">Copy</button>
+      <button class="ghost" id="test" type="button">Test it above</button>
+      <span id="copied" class="note" role="status"></span>
+    </div>
+    <div class="out" id="genOut" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    Built with HTML5, CSS3 and vanilla JavaScript. Entropy is an estimate based on character variety and length, reduced for common passwords, keyboard runs, repeats and predictable endings. Cracking speeds assume a throttled online login, a fast offline attack on a leaked hash, and a large GPU cluster.
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

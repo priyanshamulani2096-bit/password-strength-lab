@@ -1,0 +1,73 @@
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --ink:#14213d; --muted:#53607a; --line:#d3d9e3;
+  --accent:#1d4ed8; --accent-ink:#ffffff;
+  --s0:#b42318; --s1:#c2570c; --s2:#a17b00; --s3:#2f7d32; --s4:#0b6e4f;
+  --track:#e3e7ee;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1624; --surface:#172033; --ink:#e8edf7; --muted:#9aa7c0; --line:#2a3550;
+    --accent:#7aa2ff; --accent-ink:#0f1624;
+    --s0:#ff7b72; --s1:#ffa657; --s2:#e3b341; --s3:#7ee787; --s4:#56d9a8;
+    --track:#26314b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1624; --surface:#172033; --ink:#e8edf7; --muted:#9aa7c0; --line:#2a3550;
+  --accent:#7aa2ff; --accent-ink:#0f1624;
+  --s0:#ff7b72; --s1:#ffa657; --s2:#e3b341; --s3:#7ee787; --s4:#56d9a8;
+  --track:#26314b; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+h1{font:700 clamp(1.7rem,4.5vw,2.4rem)/1.12 Georgia,"Iowan Old Style","Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);max-width:52ch}
+button{font:inherit;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.ghost:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+h2{font-size:1.05rem;margin:0 0 12px}
+label.l{display:block;font-weight:600;margin-bottom:8px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;font:1.15rem ui-monospace,"SF Mono",Consolas,monospace;padding:12px 14px;
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.note{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+/* Strength meter: the signature element */
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 8px}
+.meter i{height:12px;border-radius:3px;background:var(--track);transition:background .25s}
+.verdict{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
+#verdictText{font-size:1.25rem}
+.bits{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+ul.checks li:last-child{border-bottom:0}
+.mark{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;
+  background:var(--track);color:var(--muted)}
+li.ok .mark{background:var(--s3);color:var(--bg)}
+li.bad .mark{background:var(--s0);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0}
+.row label{display:flex;gap:6px;align-items:center}
+input[type=range]{accent-color:var(--accent);width:180px}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;font-weight:700}
+.out{font:1.1rem ui-monospace,"SF Mono",Consolas,monospace;word-break:break-all;background:var(--bg);
+  border:1px dashed var(--line);border-radius:8px;padding:12px;min-height:48px;margin-top:10px}
+.tips{margin:0;padding-left:20px}
+footer{color:var(--muted);font-size:.85rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
